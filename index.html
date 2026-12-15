@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Frio | Instalação, manutenção e conserto de ar-condicionado</title>
+<meta name="description" content="Instalação, manutenção e conserto de ar-condicionado. 35 anos de experiência, atendimento para todas as marcas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a1530; --ink-2:#3b4763; --muted:#6b7590;
+    --navy:#071b45; --navy-2:#0b2a66; --blue:#1556e0; --blue-2:#2f7bff; --ice:#9fd2ff;
+    --bg:#f5f7fb; --line:#e3e8f2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1200px,90%);margin-inline:auto}
+  h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;font-weight:600}
+  .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor}
+  .chip{display:inline-block;font-size:.8rem;font-weight:500;color:var(--blue);border:1px solid #cddcff;background:#fff;padding:.35rem .9rem;border-radius:999px}
+
+  /* ===== Botões com reflexo de gelo ===== */
+  .btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:.65rem;white-space:nowrap;font-weight:600;font-size:.98rem;padding:.95rem 1.5rem;border-radius:999px;transition:background .25s, transform .25s, box-shadow .25s}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+    background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%);pointer-events:none}
+  .btn::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;z-index:1;pointer-events:none;
+    background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.15) 30%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.15) 70%,transparent 100%);
+    transform:skewX(-20deg);animation:ice-shine 4.2s ease-in-out infinite}
+  .btn:hover::after{animation-duration:1.4s}
+  @keyframes ice-shine{0%,62%{left:-60%}100%{left:130%}}
+  .btn-primary{background:linear-gradient(135deg,var(--blue-2),var(--blue) 55%,#0f44b8);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 14px 30px -14px rgba(21,86,224,.8)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 18px 34px -12px rgba(21,86,224,.9)}
+  .btn-dark{background:linear-gradient(135deg,#1a2a52,var(--ink));color:#fff;box-shadow:inset 0 0 0 1px rgba(159,210,255,.25)}
+  .btn-dark:hover{background:var(--blue)}
+  .btn-light{background:linear-gradient(135deg,#fff,#e4f3ff);color:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 14px 30px -14px rgba(0,0,0,.5)}
+  .btn-light:hover{transform:translateY(-2px)}
+  .btn-light::after{background:linear-gradient(100deg,transparent,rgba(159,210,255,.2) 30%,rgba(159,210,255,.9) 50%,rgba(159,210,255,.2) 70%,transparent)}
+  .btn:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px}
+
+  /* ===== Header ===== */
+  header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s, box-shadow .3s}
+  header.scrolled{background:rgba(245,247,251,.86);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+  nav .logo{height:46px;width:auto}
+  nav ul{display:flex;gap:2.4rem;list-style:none;font-size:.95rem;font-weight:500;color:var(--ink-2)}
+  nav ul a:hover{color:var(--blue)}
+  nav .btn{padding:.75rem 1.2rem;font-size:.9rem}
+
+  .snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;padding-top:130px;overflow:hidden}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end}
+  .hero-copy{padding-bottom:110px}
+  .hero h1{font-size:clamp(2.4rem,5.2vw,4.5rem);margin:1.4rem 0}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero .lead{font-size:1.15rem;color:var(--ink-2);max-width:31rem;margin-bottom:2.2rem}
+
+  /* Pinguim cortado na cintura pela faixa */
+  .hero-art{position:relative;width:100%;max-width:600px;justify-self:end}
+  .peng{position:relative;aspect-ratio:1/.86;overflow:hidden}     /* mostra 69% da altura da imagem (abaixo dos braços) */
+  .blob{position:absolute;left:4%;right:4%;top:14%;bottom:-30%;border-radius:46% 54% 42% 58%/52% 44% 56% 48%;background:linear-gradient(150deg,var(--blue-2) 0%,var(--blue) 45%,var(--navy-2) 100%);overflow:hidden}
+  .blob::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 30% 20%,rgba(255,255,255,.28),transparent 70%)}
+  .blob svg{position:absolute;inset:0;width:100%;height:100%;opacity:.18}
+  .peng img{position:absolute;left:0;top:0;width:100%;height:auto;z-index:2;filter:drop-shadow(0 20px 30px rgba(7,27,69,.3))}
+  .float-card{position:absolute;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-radius:16px;padding:.8rem 1rem;box-shadow:0 20px 40px -18px rgba(7,27,69,.35);display:flex;align-items:center;gap:.75rem;font-size:.82rem;white-space:nowrap}
+  .float-card .fi{width:36px;height:36px;border-radius:10px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;flex:none}
+  .float-card .fi svg{width:19px;height:19px}
+  .float-card b{display:block;font-family:"Inter Tight";font-size:.98rem;font-weight:600;line-height:1.2}
+  .float-card span{color:var(--muted)}
+  .fc-1{left:-10%;top:58%}   /* à esquerda, na altura dos braços */
+  .fc-2{right:-8%;top:26%}   /* à direita, abaixo da aba do boné, longe do rosto */
+
+  /* ===== Faixas contínuas (marquee) ===== */
+  .marquee{position:relative;z-index:4;overflow:hidden;display:flex;user-select:none}
+  .marquee .track{display:flex;flex:none;align-items:center;gap:3rem;padding-right:3rem;animation:marquee var(--speed,32s) linear infinite}
+  .marquee.reverse .track{animation-direction:reverse}
+  @keyframes marquee{to{transform:translateX(-100%)}}
+  .marquee .flake{width:22px;height:22px;flex:none}
+
+  .band{background:var(--navy);color:#fff;padding:1.6rem 0;border-top:1px solid rgba(159,210,255,.25)}
+  .band .item{display:flex;align-items:baseline;gap:.7rem;white-space:nowrap}
+  .band b{font-family:"Inter Tight";font-weight:600;font-size:2.1rem;letter-spacing:-.03em;color:#fff}
+  .band span{font-size:1rem;color:#b9c9ea}
+  .band .flake{color:var(--ice)}
+
+  /* ===== Serviços ===== */
+  .services{position:relative;padding:120px 0}
+  .sec-top{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3rem}
+  .sec-top h2{font-size:clamp(2rem,3.8vw,3.1rem);max-width:34rem;margin-top:1rem}
+  .sec-top p{max-width:24rem;color:var(--muted)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .card{position:relative;border-radius:22px;padding:2.2rem 2rem;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;min-height:330px;transition:transform .35s, box-shadow .35s, border-color .35s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(7,27,69,.35);border-color:transparent}
+  .card.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+  .card .num{font-family:"Inter Tight";font-size:.85rem;color:var(--muted);margin-bottom:2rem}
+  .card.dark .num{color:#8ea3cc}
+  .card .ic{width:52px;height:52px;border-radius:14px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;margin-bottom:1.6rem}
+  .card.dark .ic{background:rgba(255,255,255,.1);color:var(--ice)}
+  .card .ic svg{width:24px;height:24px}
+  .card h3{font-size:1.5rem;margin-bottom:.8rem}
+  .card p{color:var(--ink-2);font-size:.97rem}
+  .card.dark p{color:#c3d0ea}
+  .card .go{margin-top:auto;padding-top:1.6rem;display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.9rem;color:var(--blue)}
+  .card.dark .go{color:var(--ice)}
+  .card .go svg{width:16px;height:16px;transition:transform .3s}
+  .card:hover .go svg{transform:translateX(4px)}
+
+  /* ===== Experiência ===== */
+  .exp{position:relative;background:var(--navy);color:#fff;padding:0 0 140px;overflow:hidden}
+  .exp::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 80% 10%,rgba(47,123,255,.35),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(159,210,255,.12),transparent 70%)}
+  .exp .wrap{position:relative;z-index:1}
+  .pillars{border-bottom:1px solid rgba(255,255,255,.12);padding:1.5rem 0;margin-bottom:110px}
+  .pillars .item{font-family:"Inter Tight";font-weight:300;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.02em;white-space:nowrap;color:#dbe6ff}
+  .pillars .flake{color:var(--blue-2)}
+
+  .exp-grid{display:grid;grid-template-columns:auto 1fr;gap:5rem;align-items:center}
+  .seal{width:min(380px,80vw);aspect-ratio:1;position:relative}
+  .seal svg{width:100%;height:100%;overflow:visible}
+  .seal .ring-txt{font-family:Inter;font-size:15px;font-weight:600;letter-spacing:.32em;fill:var(--ice);text-transform:uppercase}
+  .seal .ring-txt.sm{font-size:11px;fill:#8fb0e6;letter-spacing:.42em}
+  .seal .spin{transform-origin:200px 200px;animation:spin 40s linear infinite}
+  .seal .spin.rev{animation-duration:28s;animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .seal .num{font-family:"Inter Tight";font-weight:300;font-size:132px;letter-spacing:-8px;fill:url(#gNum)}
+  .seal .cap{font-family:Inter;font-size:13px;font-weight:600;letter-spacing:.3em;fill:var(--ice)}
+  .exp h2{font-size:clamp(2.2rem,4.2vw,3.5rem);font-weight:300;margin:1rem 0 1.5rem}
+  .exp h2 strong{font-weight:600}
+  .exp p{color:#c3d0ea;font-size:1.1rem;max-width:34rem;margin-bottom:2.5rem}
+  .exp .eyebrow{color:var(--ice)}
+
+  /* Linha do tempo */
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:110px}
+  .tl-line{position:absolute;left:calc(100%/6);right:calc(100%/6);top:48px;height:2px;background:rgba(255,255,255,.12)}
+  .tl-line i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--ice),var(--blue-2));box-shadow:0 0 12px rgba(159,210,255,.6)}
+  .tl-item{position:relative;text-align:center}
+  .tl-ico{width:96px;height:96px;margin:0 auto 1.6rem;border-radius:50%;background:var(--navy);border:1.5px solid rgba(159,210,255,.35);display:grid;place-items:center;position:relative;transition:border-color .4s, box-shadow .4s}
+  .tl-item.on .tl-ico{border-color:var(--ice);box-shadow:0 0 0 8px rgba(159,210,255,.08),0 0 30px rgba(47,123,255,.45)}
+  .tl-ico svg{width:56px;height:56px;color:var(--ice);overflow:visible}
+  .tl-item b{display:block;font-family:"Inter Tight";font-weight:500;font-size:1.25rem;margin-bottom:.35rem}
+  .tl-item span{color:#9fb1d6;font-size:.95rem}
+  /* loops dos ícones */
+  .air path{stroke-dasharray:6 8;animation:air 1.2s linear infinite}
+  .air path:nth-child(2){animation-delay:-.4s}.air path:nth-child(3){animation-delay:-.8s}
+  @keyframes air{to{stroke-dashoffset:-28}}
+  .needle{transform-origin:28px 36px;animation:needle 2.6s ease-in-out infinite}
+  @keyframes needle{0%,100%{transform:rotate(-55deg)}50%{transform:rotate(35deg)}}
+  .pulse{stroke-dasharray:90;stroke-dashoffset:90;animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%{stroke-dashoffset:90}55%,100%{stroke-dashoffset:-90}}
+  .lens{animation:lens 3s ease-in-out infinite}
+  @keyframes lens{0%,100%{transform:translateX(-6px)}50%{transform:translateX(8px)}}
+
+  /* ===== Marcas ===== */
+  .brands{padding:120px 0;background:#fff;text-align:center}
+  .brands h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:.9rem}
+  .brands h2 small{display:block;font-family:Inter;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
+  .brands p{color:var(--muted);max-width:36rem;margin:0 auto 3.5rem}
+  .logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .logos .track{gap:0;padding-right:0}
+  .logo-cell{width:230px;height:130px;display:grid;place-items:center;border-right:1px solid var(--line);flex:none}
+  .logo-cell img{max-height:46px;max-width:150px;width:auto;object-fit:contain;filter:grayscale(1) opacity(.65);transition:filter .35s}
+  .logo-cell:hover img{filter:none}
+  .logo-cell.more{font-family:"Inter Tight";font-weight:500;color:var(--muted)}
+
+  /* ===== CTA (seção inteira) ===== */
+  .cta{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blue) 0%,var(--navy-2) 60%,var(--navy) 100%);color:#fff}
+  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 85% 30%,rgba(159,210,255,.25),transparent 70%)}
+  .cta-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:2rem}
+  .cta-text{padding:130px 0}
+  .cta .eyebrow{color:var(--ice)}
+  .cta h2{font-size:clamp(2.5rem,5vw,4.4rem);margin:1rem 0 1.4rem}
+  .cta h2 .grad{display:block;background:linear-gradient(90deg,#fff 0%,var(--ice) 45%,var(--blue-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+  .cta p{color:#d6e2fb;max-width:32rem;margin-bottom:2.4rem;font-size:1.08rem}
+  .cta-grid img{width:min(440px,100%);justify-self:center}
+
+  footer{background:var(--navy);color:#9fb1d6;padding:2rem 0;font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+  footer b{color:#fff;font-weight:600}
+
+  /* ===== Mobile ===== */
+  @media (max-width:960px){
+    nav ul{display:none}
+    nav{height:72px}
+    nav .logo{height:38px}
+    .hero{padding-top:105px}
+    .hero-grid,.exp-grid,.cta-grid{grid-template-columns:1fr}
+    .hero-copy{padding-bottom:10px}
+    .hero-art{justify-self:center;max-width:430px}
+    .fc-1{left:-2%;top:60%}
+    .fc-2{right:-2%;top:30%}
+    .float-card{padding:.6rem .8rem;font-size:.72rem}
+    .float-card b{font-size:.85rem}
+    .float-card .fi{width:30px;height:30px}
+    .band b{font-size:1.6rem}
+    .services{padding:90px 0}
+    .sec-top{flex-direction:column;align-items:start}
+    .cards{grid-template-columns:1fr}
+    .card{min-height:auto}
+    .pillars{margin-bottom:70px}
+    .exp-grid{gap:2.5rem;justify-items:center}
+    .exp-grid > div:last-child{text-align:left;justify-self:stretch}
+    .timeline{grid-template-columns:1fr;gap:2.6rem;margin-top:80px}
+    .tl-line{left:47px;right:auto;top:48px;bottom:48px;width:2px;height:auto}
+    .tl-line i{transform-origin:top;transform:scaleY(0)}
+    .tl-item{display:grid;grid-template-columns:96px 1fr;gap:1.2rem;align-items:center;text-align:left}
+    .tl-ico{margin:0}
+    .logo-cell{width:170px;height:100px}
+    .logo-cell img{max-width:115px;max-height:36px}
+    .cta-text{padding:90px 0 20px}
+    .cta-grid img{width:280px}
+  }
+  @media (max-width:430px){
+    .btn{font-size:.86rem;padding:.9rem 1.15rem;gap:.5rem}
+    .hero-copy .btn{width:100%;justify-content:center}
+  }
+  .blob{display:none}
+  .bigflake{display:block;position:absolute;left:50%;top:2%;width:96%;margin-left:-48%;z-index:1;animation:spin 60s linear infinite;filter:drop-shadow(0 18px 30px rgba(21,86,224,.25))}
+  @media (max-width:960px){
+    .peng{aspect-ratio:1/.68}
+    .peng img{width:78%;left:11%}
+    .float-card{padding:.45rem .65rem;gap:.5rem;font-size:.64rem;border-radius:12px}
+    .float-card b{font-size:.76rem}
+    .float-card .fi{width:24px;height:24px;border-radius:7px}
+    .float-card .fi svg{width:14px;height:14px}
+    .fc-1{left:0;top:70%;bottom:auto}
+    .fc-2{right:0;top:52%}
+  }
+  @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.13c-.24.68-1.42 1.32-1.96 1.37-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 2 .95.29.15.48.22.56.34.07.12.07.7-.17 1.38Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.2 10.4 6.6 9 5.6 5.6M20.8 13.6 17.4 15l1 3.4M3.2 13.6 6.6 15l-1 3.4M20.8 10.4 17.4 9l1-3.4"/></g></symbol>
+</svg>
+
+<header>
+  <nav class="wrap">
+    <a href="#inicio" aria-label="Meta Frio — início"><img class="logo" src="logo-meta-frio.png" alt="Meta Frio Ar-Condicionado"></a>
+    <ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#marcas">Marcas</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn btn-dark" href="https://wa.me/5511989370942?text=Ol%C3%A1%2C%20Meta%20Frio%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener">Orçamento <svg><use href="#arrow"/></svg></a>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <canvas class="snow" data-color="#1556e0" data-count="38" data-alpha=".22"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="chip h-in">35 anos de experiência em climatização</span>
+      <h1 class="h-in">Instalação, manutenção e <em>conserto de ar-condicionado</em></h1>
+      <p class="lead h-in">Vai instalar um aparelho novo ou precisa que o seu volte a gelar? A Meta Frio tem 35 anos de experiência e atende equipamentos de todas as marcas.</p>
+      <div class="h-in">
+        <a class="btn btn-primary" href="https://wa.me/5511989370942?text=Ol%C3%A1%2C%20Meta%20Frio%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Solicitar orçamento pelo WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="peng">
+        <div class="blob" id="blob">
+          <svg viewBox="0 0 400 400" fill="none" stroke="#fff" stroke-width="1"><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="170"/><circle cx="200" cy="200" r="220"/></svg>
+        </div>
+        <svg class="bigflake" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gFlake" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset=".5" stop-color="#1556e0"/><stop offset="1" stop-color="#0b2a66"/></linearGradient></defs><g fill="none" stroke="url(#gFlake)" stroke-width="1.9" stroke-linecap="round"><path d="M12 1.5v21M2.9 6.75l18.2 10.5M2.9 17.25 21.1 6.75"/><path d="M9.3 3 12 5.7 14.7 3M9.3 21 12 18.3l2.7 2.7M2.6 10 6.3 8.6 5.3 4.8M21.4 14l-3.7 1.4 1 3.8M2.6 14l3.7 1.4-1 3.8M21.4 10l-3.7-1.4 1-3.8"/></g></svg>
+        <img id="mascot" src="mascote-meta-frio-bracos-cruzados.png" alt="Mascote da Meta Frio, um pinguim de boné e camisa polo azul, de braços cruzados">
+      </div>
+      <div class="float-card fc-1"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>35 anos</b><span>de experiência</span></div></div>
+      <div class="float-card fc-2"><div class="fi"><svg><use href="#flake"/></svg></div><div><b>Todas as marcas</b><span>Fujitsu, Daikin, LG e mais</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIXA 1 -->
+<div class="marquee band" aria-label="35 anos de experiência, 3 frentes de serviço, todas as marcas" style="--speed:38s">
+  <div class="track">
+    <div class="item"><b>35</b><span>anos de experiência</span></div><svg class="flake"><use href="#flake"/></svg>
+    <div class="item"><b>3</b><span>frentes de serviço</span></div><svg class="flake"><use href="#flake"/></svg>
+    <div class="item"><b>Todas</b><span>as marcas</span></div><svg class="flake"><use href="#flake"/></svg>
+    <div class="item"><b>Instalação</b></div><svg class="flake"><use href="#flake"/></svg>
+    <div class="item"><b>Manutenção</b></div><svg class="flake"><use href="#flake"/></svg>
+    <div class="item"><b>Conserto</b></div><svg class="flake"><use href="#flake"/></svg>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section class="services" id="servicos">
+  <canvas class="snow" data-color="#1556e0" data-count="26" data-alpha=".16"></canvas>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="sec-top reveal">
+      <div>
+        <span class="eyebrow">Nossos serviços</span>
+        <h2>Do aparelho novo ao conserto do equipamento que você já usa.</h2>
+      </div>
+      <p>Cuidamos de todas as etapas para que o seu ambiente continue confortável.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="num">01</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="9" rx="2"/><path d="M6 10h12M7 17v3M12 16v4M17 17v3"/></svg></div>
+        <h3>Instalação de ar-condicionado</h3>
+        <p>Instalação do seu aparelho com atenção ao posicionamento e ao acabamento.</p>
+        <a class="go" href="#contato">Solicitar <svg><use href="#arrow"/></svg></a>
+      </article>
+      <article class="card dark">
+        <span class="num">02</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Manutenção preventiva</h3>
+        <p>Cuidados periódicos para manter o equipamento em boas condições, ajudar a evitar falhas e preservar a eficiência.</p>
+        <a class="go" href="#contato">Solicitar <svg><use href="#arrow"/></svg></a>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg></div>
+        <h3>Manutenção corretiva e conserto</h3>
+        <p>Seu aparelho parou de gelar, está pingando ou começou a fazer barulho? Avaliamos o equipamento para identificar a causa e indicar o reparo.</p>
+        <a class="go" href="#contato">Solicitar <svg><use href="#arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section class="exp" id="experiencia">
+  <canvas class="snow" data-color="#ffffff" data-count="50" data-alpha=".3"></canvas>
+  <div class="marquee pillars reverse" aria-label="Qualidade, confiança e profissionalismo" style="--speed:30s">
+    <div class="track">
+      <span class="item">Qualidade</span><svg class="flake"><use href="#flake"/></svg>
+      <span class="item">Confiança</span><svg class="flake"><use href="#flake"/></svg>
+      <span class="item">Profissionalismo</span><svg class="flake"><use href="#flake"/></svg>
+      <span class="item">Qualidade</span><svg class="flake"><use href="#flake"/></svg>
+      <span class="item">Confiança</span><svg class="flake"><use href="#flake"/></svg>
+      <span class="item">Profissionalismo</span><svg class="flake"><use href="#flake"/></svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="exp-grid">
+      <div class="seal" id="seal" role="img" aria-label="35 anos de experiência">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="gNum" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#fff"/><stop offset="1" stop-color="#9fd2ff"/></linearGradient>
+            <path id="c1" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0"/>
+            <path id="c2" d="M200,200 m-134,0 a134,134 0 1,1 268,0 a134,134 0 1,1 -268,0"/>
+          </defs>
+          <circle cx="200" cy="200" r="196" fill="none" stroke="rgba(159,210,255,.35)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="156" fill="none" stroke="rgba(159,210,255,.25)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="112" fill="rgba(47,123,255,.12)" stroke="rgba(159,210,255,.55)" stroke-width="1.5"/>
+          <g class="spin"><text class="ring-txt"><textPath href="#c1" textLength="1090">Anos de experiência • Anos de experiência • Anos de experiência •</textPath></text></g>
+          <g class="spin rev"><text class="ring-txt sm"><textPath href="#c2" textLength="830">Qualidade • Confiança • Profissionalismo • Climatização •</textPath></text></g>
+          <text class="num" id="counter" x="200" y="232" text-anchor="middle">35</text>
+          <text class="cap" x="200" y="262" text-anchor="middle">ANOS</text>
+        </svg>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Trajetória</span>
+        <h2>35 anos de experiência em <strong>climatização</strong></h2>
+        <p>Do primeiro aparelho ao conserto do equipamento que você já usa, conte com a Meta Frio para cuidar do conforto do seu ambiente.</p>
+        <a class="btn btn-light" href="#contato">Fale com a gente <svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="tl-line"><i id="tlFill"></i></div>
+      <div class="tl-item">
+        <div class="tl-ico">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="8" width="44" height="16" rx="4"/><path d="M12 19h32"/><g class="air"><path d="M16 30c0 6 4 8 0 16"/><path d="M28 30c0 6 4 8 0 16"/><path d="M40 30c0 6 4 8 0 16"/></g></svg>
+        </div>
+        <div><b>Mais conforto</b><span>em todos os ambientes</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-ico">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 36a20 20 0 0 1 40 0"/><path d="M14 36h2M40 36h2M28 18v2M17 24l1.5 1.5M39 24l-1.5 1.5"/><g transform="translate(0,0)"><line class="needle" x1="28" y1="36" x2="28" y2="20" stroke-width="2.5"/></g><circle cx="28" cy="36" r="3" fill="currentColor"/><path d="M18 44h20" opacity=".5"/></svg>
+        </div>
+        <div><b>Eficiência preservada</b><span>com manutenção periódica</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-ico">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30h10l4-10 6 20 5-14 3 4h20" opacity=".25"/><path class="pulse" d="M4 30h10l4-10 6 20 5-14 3 4h20"/><g class="lens"><circle cx="30" cy="28" r="9" opacity=".9"/><path d="m37 35 7 7"/></g></svg>
+        </div>
+        <div><b>Diagnóstico cuidadoso</b><span>para indicar o reparo certo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<section class="brands" id="marcas">
+  <div class="wrap reveal">
+    <h2><small>Trabalhamos com</small>Atendimento para todas as marcas</h2>
+    <p>Atendemos Fujitsu, Daikin, Samsung, LG, Midea e outras marcas de ar-condicionado.</p>
+  </div>
+  <div class="marquee logos" style="--speed:28s">
+    <div class="track" id="logoTrack">
+      <div class="logo-cell"><img src="logo-fujitsu.png" alt="Fujitsu"></div>
+      <div class="logo-cell"><img src="logo-daikin.png" alt="Daikin"></div>
+      <div class="logo-cell"><img src="logo-samsung.png" alt="Samsung"></div>
+      <div class="logo-cell"><img src="logo-lg.png" alt="LG"></div>
+      <div class="logo-cell"><img src="logo-midea.png" alt="Midea"></div>
+      <div class="logo-cell more">+ outras marcas</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contato">
+  <canvas class="snow" data-color="#ffffff" data-count="45" data-alpha=".35"></canvas>
+  <div class="wrap cta-grid">
+    <div class="cta-text reveal">
+      <span class="eyebrow">Contato</span>
+      <h2>Solicite seu orçamento <span class="grad">sem complicação!</span></h2>
+      <p>Envie uma mensagem com o serviço que você precisa. Se souber a marca e o modelo do aparelho, inclua essas informações para ajudar no atendimento.</p>
+      <a class="btn btn-light" href="https://wa.me/5511989370942?text=Ol%C3%A1%2C%20Meta%20Frio%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir orçamento agora</a>
+    </div>
+    <img id="ctaMascot" src="mascote-meta-frio-apresentando.png" alt="Mascote da Meta Frio apresentando">
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Meta Frio Ar-Condicionado</b> • (11) 98937-0942</span>
+    <span>Seu conforto é a nossa prioridade!</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 30), {passive:true});
+
+  // Faixas contínuas: duplica o conteúdo para o loop não ter emenda
+  document.querySelectorAll('.marquee').forEach(m => {
+    const t = m.querySelector('.track');
+    while (m.scrollWidth < innerWidth * 2.2 && t.children.length < 60) t.append(...[...t.children].map(n => n.cloneNode(true)));
+    const clone = t.cloneNode(true); clone.setAttribute('aria-hidden','true'); clone.removeAttribute('id'); m.append(clone);
+  });
+
+  // Neve com flocos em SVG
+  const flakeSVG = c => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.2 10.4 6.6 9 5.6 5.6M20.8 13.6 17.4 15l1 3.4M3.2 13.6 6.6 15l-1 3.4M20.8 10.4 17.4 9l1-3.4"/></g></svg>`;
+  document.querySelectorAll('canvas.snow').forEach(c => {
+    const ctx = c.getContext('2d'), max = +c.dataset.count, alpha = +c.dataset.alpha;
+    const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(flakeSVG(c.dataset.color));
+    let w, h, flakes = [], visible = false;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const resize = () => {
+      w = c.offsetWidth; h = c.offsetHeight; c.width = w*dpr; c.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      const n = Math.max(14, Math.round(max * Math.min(1, w/1200)));
+      flakes = Array.from({length:n}, () => ({x:Math.random()*w, y:Math.random()*h, s:Math.random()*10+7, v:Math.random()*.35+.15, d:Math.random()*6, r:Math.random()*6, rv:(Math.random()-.5)*.01, a:alpha*(Math.random()*.6+.4)}));
+    };
+    const draw = () => {
+      ctx.clearRect(0,0,w,h);
+      for (const f of flakes){
+        if (!reduce){ f.y += f.v; f.d += .008; f.x += Math.sin(f.d)*.25; f.r += f.rv; if (f.y > h+20){ f.y = -20; f.x = Math.random()*w; } }
+        ctx.save(); ctx.globalAlpha = f.a; ctx.translate(f.x,f.y); ctx.rotate(f.r); ctx.drawImage(img,-f.s/2,-f.s/2,f.s,f.s); ctx.restore();
+      }
+      if (visible && !reduce) requestAnimationFrame(draw);
+    };
+    resize(); addEventListener('resize', resize);
+    img.onload = draw;
+    new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) draw(); }).observe(c);
+  });
+
+  const items = document.querySelectorAll('.tl-item');
+  if (window.gsap && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+    const ease = 'power3.out';
+    const mobile = matchMedia('(max-width:960px)').matches;
+
+    gsap.timeline({defaults:{ease}})
+      .from('.h-in', {y:28, opacity:0, duration:.9, stagger:.09})
+      .from('.bigflake', {scale:.6, opacity:0, duration:1.2}, .1)
+      .from('#mascot', {yPercent:12, opacity:0, duration:1.1}, .3)
+      .from('.float-card', {y:20, opacity:0, duration:.7, stagger:.15}, .9);
+
+    gsap.to('.fc-1', {y:-8, duration:3, ease:'sine.inOut', yoyo:true, repeat:-1});
+    gsap.to('.fc-2', {y:8, duration:3.4, ease:'sine.inOut', yoyo:true, repeat:-1});
+
+    gsap.utils.toArray('.reveal').forEach(el => gsap.from(el, {y:30, opacity:0, duration:.9, ease, scrollTrigger:{trigger:el, start:'top 85%'}}));
+    gsap.from('.card', {y:40, opacity:0, duration:.8, stagger:.12, ease, scrollTrigger:{trigger:'.cards', start:'top 82%'}});
+
+    // selo 35
+    gsap.from('#seal', {scale:.8, opacity:0, rotate:-30, duration:1.2, ease, scrollTrigger:{trigger:'#seal', start:'top 80%'}});
+    const n = {v:0}, counter = document.getElementById('counter');
+    gsap.to(n, {v:35, duration:2, ease:'power2.out', onUpdate:() => counter.textContent = Math.round(n.v), scrollTrigger:{trigger:'#seal', start:'top 75%'}});
+
+    // linha do tempo que se conecta com o scroll
+    gsap.to('#tlFill', {[mobile ? 'scaleY' : 'scaleX']:1, ease:'none',
+      scrollTrigger:{trigger:'#timeline', start:'top 75%', end: mobile ? 'bottom 60%' : 'top 35%', scrub:.6,
+        onUpdate:self => items.forEach((it,i) => it.classList.toggle('on', self.progress >= i/(items.length-1) - .02))}});
+    gsap.from('.tl-item', {y:30, opacity:0, duration:.7, stagger:.15, ease, scrollTrigger:{trigger:'#timeline', start:'top 85%'}});
+
+    gsap.from('#ctaMascot', {y:100, opacity:0, duration:1.1, ease, scrollTrigger:{trigger:'.cta', start:'top 70%'}});
+  } else {
+    items.forEach(i => i.classList.add('on'));
+    document.getElementById('tlFill').style.transform = 'none';
+  }
+</script>
+</body>
+</html>
